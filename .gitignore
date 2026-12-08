@@ -1,0 +1,19 @@
+bin/
+build/
+dist/
+.tools/
+third_party/
+.vs/
+winui/Generated Files/
+winui/obj/
+winui/.vs/
+tests/fixtures/
+tests/results/
+tests/winui-results/
+tests/benchmark-results/
+tests/upgrade-results/
+tests/fidelity-results/
+*.user
+*.suo
+*.log
+startup-error.txt

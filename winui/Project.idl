@@ -1,0 +1,21 @@
+namespace XsfPDF
+{
+    [default_interface]
+    runtimeclass ResizeGrip : Microsoft.UI.Xaml.Controls.Grid
+    {
+        ResizeGrip();
+    }
+
+    [default_interface]
+    runtimeclass CursorGrid : Microsoft.UI.Xaml.Controls.Grid
+    {
+        CursorGrid();
+        void SetCursorShape(Int32 shape);
+    }
+
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+    }
+}

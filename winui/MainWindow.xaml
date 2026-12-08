@@ -1,0 +1,628 @@
+<Window x:Class="XsfPDF.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:XsfPDF">
+    <Grid x:Name="Root" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+        <Grid.Resources>
+            <Style x:Key="IconButton" TargetType="Button">
+                <Setter Property="Width" Value="40"/><Setter Property="Height" Value="40"/>
+                <Setter Property="Padding" Value="8"/><Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="6"/>
+            </Style>
+            <Style x:Key="CompactIconToggle" TargetType="ToggleButton">
+                <Setter Property="Width" Value="36"/><Setter Property="Height" Value="36"/>
+                <Setter Property="Padding" Value="6"/><Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="6"/>
+            </Style>
+            <Style x:Key="SidebarTabButton" TargetType="RadioButton">
+                <Setter Property="MinWidth" Value="0"/><Setter Property="MinHeight" Value="0"/>
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid x:Name="TabRoot" Background="Transparent">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters><Setter Target="HoverBg.Opacity" Value="1"/></VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters><Setter Target="HoverBg.Opacity" Value="0.7"/></VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Unchecked"/>
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="ActiveBg.Opacity" Value="1"/>
+                                                <Setter Target="ActiveBar.Opacity" Value="1"/>
+                                                <Setter Target="TabContent.Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="HoverBg" CornerRadius="6" Background="{ThemeResource SubtleFillColorSecondaryBrush}" Opacity="0"/>
+                                <Border x:Name="ActiveBg" CornerRadius="6" Background="{ThemeResource ControlFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" Opacity="0"/>
+                                <ContentPresenter x:Name="TabContent" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <Border x:Name="ActiveBar" Height="2.5" Width="16" CornerRadius="2" VerticalAlignment="Bottom" Margin="0,0,0,2"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ViewModeButton" TargetType="RadioButton">
+                <Setter Property="MinWidth" Value="0"/><Setter Property="MinHeight" Value="0"/>
+                <Setter Property="Width" Value="42"/><Setter Property="Height" Value="40"/>
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}"/>
+                <Setter Property="UseSystemFocusVisuals" Value="True"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid x:Name="ButtonRoot" Background="Transparent">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters><Setter Target="HoverBackground.Background" Value="{ThemeResource ControlFillColorSecondaryBrush}"/></VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters><Setter Target="HoverBackground.Background" Value="{ThemeResource ControlFillColorTertiaryBrush}"/></VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters><Setter Target="ButtonRoot.Opacity" Value="0.4"/></VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Unchecked"/>
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="SelectedBackground.Opacity" Value="1"/>
+                                                <Setter Target="IconPresenter.Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="HoverBackground" CornerRadius="5" Background="Transparent"/>
+                                <Border x:Name="SelectedBackground" CornerRadius="5" Background="{ThemeResource AccentFillColorDefaultBrush}" Opacity="0"/>
+                                <ContentPresenter x:Name="IconPresenter" Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="TitleRow" Height="42"/><RowDefinition x:Name="ToolbarRow" Height="Auto"/>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition x:Name="StatusRow" Height="28"/>
+        </Grid.RowDefinitions>
+        <TabView x:Name="DocumentTabs" Grid.Row="0" TabWidthMode="SizeToContent" CanDragTabs="True" CanReorderTabs="True"
+            IsAddTabButtonVisible="True" VerticalAlignment="Stretch" Padding="0" Margin="0,3,0,0"
+            AutomationProperties.AutomationId="DocumentTabs" AutomationProperties.Name="Open documents">
+            <TabView.TabStripHeader>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="12,0,10,0" VerticalAlignment="Center">
+                    <Grid Width="24" Height="24" VerticalAlignment="Center">
+                        <Border CornerRadius="6">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#2563EB" Offset="0"/>
+                                    <GradientStop Color="#1D358C" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <Border Width="11" Height="14" CornerRadius="2" Background="#48FFFFFF" HorizontalAlignment="Left" Margin="5,5,0,0"/>
+                        <Grid Width="11" Height="15" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2,0,0,0">
+                            <Border CornerRadius="2" Background="White"/>
+                            <Border Width="4" Height="2" CornerRadius="1" Background="#EF4444" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,2.5,0,0"/>
+                            <Border Width="7" Height="1.3" CornerRadius="0.5" Background="#93A8CE" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,7,0,0"/>
+                            <Border Width="7" Height="1.3" CornerRadius="0.5" Background="#93A8CE" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,9.5,0,0"/>
+                            <Border Width="5" Height="1.3" CornerRadius="0.5" Background="#93A8CE" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,12,0,0"/>
+                        </Grid>
+                    </Grid>
+                    <TextBlock Text="XsfPDF" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                </StackPanel>
+            </TabView.TabStripHeader>
+            <TabView.TabStripFooter>
+                <Grid x:Name="TitleDragRegion" MinWidth="48" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent" Margin="4,0,140,0"/>
+            </TabView.TabStripFooter>
+        </TabView>
+        <Border x:Name="ToolbarHost" Grid.Row="1" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+            BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="10,4,10,6">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="SidebarToggle" Style="{StaticResource IconButton}" AutomationProperties.AutomationId="SidebarToggle"
+                    AutomationProperties.Name="Hide file browser" ToolTipService.ToolTip="Hide file browser (F9)">
+                    <FontIcon Glyph="&#xE700;" FontSize="16"/>
+                </Button>
+                <Button x:Name="OpenButton" Grid.Column="1" Style="{StaticResource IconButton}" AutomationProperties.AutomationId="OpenPdf"
+                    AutomationProperties.Name="Open PDF" ToolTipService.ToolTip="Open PDF (Ctrl+O)">
+                    <SymbolIcon Symbol="OpenFile" Width="20" Height="20"/>
+                </Button>
+                <Border x:Name="LayoutStrip" Grid.Column="2" CornerRadius="7" Padding="3" Background="{ThemeResource ControlFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" AutomationProperties.Name="Page layout">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <RadioButton x:Name="ViewSingle" GroupName="PdfViewMode" IsChecked="True" Style="{StaticResource ViewModeButton}"
+                            AutomationProperties.AutomationId="ViewSingle" AutomationProperties.Name="Single page" ToolTipService.ToolTip="Single page (Ctrl+1)">
+                            <SymbolIcon Symbol="Page" Width="20" Height="20"/>
+                        </RadioButton>
+                        <RadioButton x:Name="ViewScroll" GroupName="PdfViewMode" Style="{StaticResource ViewModeButton}"
+                            AutomationProperties.AutomationId="ViewScroll" AutomationProperties.Name="Continuous scroll" ToolTipService.ToolTip="Continuous scroll (Ctrl+2)">
+                            <FontIcon Glyph="&#xF106;" FontSize="18" Width="20" Height="20"/>
+                        </RadioButton>
+                        <RadioButton x:Name="ViewTwoUp" GroupName="PdfViewMode" Style="{StaticResource ViewModeButton}"
+                            AutomationProperties.AutomationId="ViewTwoUp" AutomationProperties.Name="Two-up" ToolTipService.ToolTip="Two-up (Ctrl+3)">
+                            <SymbolIcon Symbol="TwoPage" Width="20" Height="20"/>
+                        </RadioButton>
+                        <RadioButton x:Name="ViewGrid" GroupName="PdfViewMode" Style="{StaticResource ViewModeButton}"
+                            AutomationProperties.AutomationId="ViewGrid" AutomationProperties.Name="Page grid" ToolTipService.ToolTip="Page grid (Ctrl+4)">
+                            <FontIcon Glyph="&#xF0E2;" FontSize="18" Width="20" Height="20"/>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+                <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="3">
+                    <Button x:Name="PreviousButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Previous page" ToolTipService.ToolTip="Previous page"><FontIcon Glyph="&#xE76B;" FontSize="12"/></Button>
+                    <TextBox x:Name="PageBox" Width="46" Height="34" Padding="6" Text="1" TextAlignment="Center" AutomationProperties.AutomationId="PageNumber" AutomationProperties.Name="Page number" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="PageCount" Text="/ 0" MinWidth="30" Margin="4,0,0,0" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <Button x:Name="NextButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Next page" ToolTipService.ToolTip="Next page"><FontIcon Glyph="&#xE76C;" FontSize="12"/></Button>
+                </StackPanel>
+                <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="3" Margin="6,0,0,0">
+                    <Button x:Name="ZoomOutButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Zoom out" ToolTipService.ToolTip="Zoom out (-)"><FontIcon Glyph="&#xE738;" FontSize="13"/></Button>
+                    <DropDownButton x:Name="ZoomMenu" Content="Fit page" MinWidth="92" Height="36" AutomationProperties.AutomationId="ZoomMenu" ToolTipService.ToolTip="Zoom and fit options">
+                        <DropDownButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem x:Name="FitPageItem" Text="Fit page" KeyboardAcceleratorTextOverride="F"/>
+                                <MenuFlyoutItem x:Name="FitWidthItem" Text="Fit width" KeyboardAcceleratorTextOverride="W"/>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="ActualSizeItem" Text="100%" KeyboardAcceleratorTextOverride="Ctrl+0"/>
+                                <MenuFlyoutItem x:Name="DoubleSizeItem" Text="200%"/>
+                            </MenuFlyout>
+                        </DropDownButton.Flyout>
+                    </DropDownButton>
+                    <Button x:Name="ZoomInButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Zoom in" ToolTipService.ToolTip="Zoom in (+)"><FontIcon Glyph="&#xE710;" FontSize="13"/></Button>
+                </StackPanel>
+                <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="2">
+                    <ToggleButton x:Name="SelectToolButton" Style="{StaticResource CompactIconToggle}" AutomationProperties.AutomationId="SelectTool"
+                        AutomationProperties.Name="Select text tool" ToolTipService.ToolTip="Select text tool (drag to select; Shift+drag works anytime)">
+                        <FontIcon Glyph="&#xE8D2;" FontSize="15"/>
+                    </ToggleButton>
+                    <ToggleButton x:Name="SnapshotToolButton" Style="{StaticResource CompactIconToggle}" AutomationProperties.AutomationId="SnapshotTool"
+                        AutomationProperties.Name="Region snapshot" ToolTipService.ToolTip="Copy region image (drag a rectangle to copy high-DPI PNG)">
+                        <FontIcon Glyph="&#xE7A8;" FontSize="15"/>
+                    </ToggleButton>
+                    <Button x:Name="PaperModeButton" Style="{StaticResource IconButton}" AutomationProperties.AutomationId="PaperMode"
+                        AutomationProperties.Name="Paper reading tone" ToolTipService.ToolTip="Paper tone (Normal / Sepia / Dark / Midnight)">
+                        <FontIcon Glyph="&#xE790;" FontSize="16"/>
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <RadioMenuFlyoutItem x:Name="PaperNormalItem" Text="Original paper" GroupName="PaperTone" IsChecked="True"/>
+                                <RadioMenuFlyoutItem x:Name="PaperSepiaItem" Text="Warm sepia" GroupName="PaperTone"/>
+                                <RadioMenuFlyoutItem x:Name="PaperDarkItem" Text="Dark paper (hue-preserving)" GroupName="PaperTone"/>
+                                <RadioMenuFlyoutItem x:Name="PaperMidnightItem" Text="Midnight OLED" GroupName="PaperTone"/>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                    <Button x:Name="RotateCwButton" Style="{StaticResource IconButton}" AutomationProperties.AutomationId="RotateCw" AutomationProperties.Name="Rotate clockwise" ToolTipService.ToolTip="Rotate clockwise (Ctrl+R)"><FontIcon Glyph="&#xE7AD;" FontSize="16"/></Button>
+                    <Button x:Name="FindButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Find text" ToolTipService.ToolTip="Find (Ctrl+F)"><FontIcon Glyph="&#xE721;" FontSize="16"/></Button>
+                    <Button x:Name="ReaderMenu" Style="{StaticResource IconButton}" AutomationProperties.AutomationId="ReaderMenu" AutomationProperties.Name="Reading tools" ToolTipService.ToolTip="Reading tools">
+                        <Button.Content><SymbolIcon Symbol="More" Width="20" Height="20"/></Button.Content>
+                        <Button.Flyout><MenuFlyout>
+                            <MenuFlyoutSubItem x:Name="CompactLayouts" Text="Page layout" Visibility="Collapsed">
+                                <RadioMenuFlyoutItem x:Name="CompactSingle" Text="Single page" GroupName="CompactLayout" KeyboardAcceleratorTextOverride="Ctrl+1"/>
+                                <RadioMenuFlyoutItem x:Name="CompactScroll" Text="Continuous scroll" GroupName="CompactLayout" KeyboardAcceleratorTextOverride="Ctrl+2"/>
+                                <RadioMenuFlyoutItem x:Name="CompactTwoUp" Text="Two-up" GroupName="CompactLayout" KeyboardAcceleratorTextOverride="Ctrl+3"/>
+                                <RadioMenuFlyoutItem x:Name="CompactGrid" Text="Page grid" GroupName="CompactLayout" KeyboardAcceleratorTextOverride="Ctrl+4"/>
+                            </MenuFlyoutSubItem>
+                            <MenuFlyoutItem x:Name="CompactFind" Text="Find text" Visibility="Collapsed" KeyboardAcceleratorTextOverride="Ctrl+F"/>
+                            <MenuFlyoutItem x:Name="CompactTheme" Text="Switch light / dark theme" Visibility="Collapsed"/>
+                            <MenuFlyoutItem x:Name="CompactClose" Text="Close PDF" Visibility="Collapsed" KeyboardAcceleratorTextOverride="Ctrl+W"/>
+                            <MenuFlyoutSeparator x:Name="CompactSeparator" Visibility="Collapsed"/>
+                            <MenuFlyoutItem x:Name="PrintDocumentItem" Text="Print..." AutomationProperties.AutomationId="PrintDocument" KeyboardAcceleratorTextOverride="Ctrl+P"/>
+                            <MenuFlyoutItem x:Name="DocumentPropertiesItem" Text="Document properties..." AutomationProperties.AutomationId="DocumentProperties" KeyboardAcceleratorTextOverride="Ctrl+D"/>
+                            <MenuFlyoutSeparator/>
+                            <MenuFlyoutItem x:Name="RotateCwItem" Text="Rotate clockwise" AutomationProperties.AutomationId="RotateCwMenu" KeyboardAcceleratorTextOverride="Ctrl+R"/>
+                            <MenuFlyoutItem x:Name="RotateCcwItem" Text="Rotate counterclockwise" AutomationProperties.AutomationId="RotateCcwMenu" KeyboardAcceleratorTextOverride="Ctrl+Shift+R"/>
+                            <ToggleMenuFlyoutItem x:Name="CoverPageItem" Text="Two-up cover page (page 1 solo)" AutomationProperties.AutomationId="CoverPageToggle"/>
+                            <MenuFlyoutItem x:Name="FullscreenItem" Text="Fullscreen reading" AutomationProperties.AutomationId="FullscreenToggle" KeyboardAcceleratorTextOverride="F11"/>
+                            <MenuFlyoutSeparator/>
+                            <ToggleMenuFlyoutItem x:Name="SelectTextItem" Text="Select text (drag to select, Ctrl+C to copy)"/>
+                            <MenuFlyoutItem x:Name="CopyTextItem" Text="Copy selected text" KeyboardAcceleratorTextOverride="Ctrl+C"/>
+                            <MenuFlyoutItem x:Name="SelectAllItem" Text="Select all text" KeyboardAcceleratorTextOverride="Ctrl+A"/>
+                            <MenuFlyoutItem x:Name="SnapshotItem" Text="Copy region image (snapshot)"/>
+                            <MenuFlyoutItem x:Name="ReadPageItem" Text="Read page text and links" KeyboardAcceleratorTextOverride="F7"/>
+                            <MenuFlyoutItem x:Name="OutlineItem" Text="Document outline"/>
+                            <MenuFlyoutItem x:Name="BackItem" Text="Back to previous link" KeyboardAcceleratorTextOverride="Alt+Left"/>
+                            <MenuFlyoutItem x:Name="ForwardItem" Text="Forward to next link" KeyboardAcceleratorTextOverride="Alt+Right"/>
+                            <MenuFlyoutSeparator/>
+                            <MenuFlyoutItem x:Name="CompareItem" Text="Compare another PDF..."/>
+                            <ToggleMenuFlyoutItem x:Name="ContactSheetItem" Text="Folder contact sheet (PDF only)"/>
+                            <MenuFlyoutSeparator/>
+                            <ToggleMenuFlyoutItem x:Name="RestoreSessionItem" Text="Restore open tabs on startup" IsChecked="True"/>
+                            <ToggleMenuFlyoutItem x:Name="ShowRecentItem" Text="Show Continue Reading" IsChecked="True"/>
+                            <MenuFlyoutItem x:Name="ClearHistoryItem" Text="Clear reading history"/>
+                        </MenuFlyout></Button.Flyout>
+                    </Button>
+                    <Button x:Name="ThemeButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Switch light and dark theme" ToolTipService.ToolTip="Switch light / dark theme">
+                        <FontIcon x:Name="ThemeGlyph" Glyph="&#xE706;" FontSize="16"/>
+                    </Button>
+                    <Button x:Name="CloseButton" Style="{StaticResource IconButton}" AutomationProperties.Name="Close PDF" ToolTipService.ToolTip="Close PDF (Ctrl+W)" Margin="2,0,0,0"><FontIcon Glyph="&#xE8BB;" FontSize="12"/></Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Spacing="4" Margin="12,0">
+            <Grid x:Name="PrintNotice" ColumnSpacing="10" Visibility="Collapsed" Padding="0,4">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="PrintNoticeText" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                <Button x:Name="PrintNoticeAction" Grid.Column="1" Content="Cancel print"/>
+            </Grid>
+            <ScrollViewer HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="CompareBar" Orientation="Horizontal" Spacing="8" Visibility="Collapsed" Padding="0,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Compare PDF" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBox x:Name="ComparePage" Width="48" Text="1" AutomationProperties.Name="Paired comparison page"/>
+                    <TextBlock x:Name="CompareCount" VerticalAlignment="Center"/>
+                    <Button x:Name="PairPagesButton" Content="Pair" ToolTipService.ToolTip="Pair this comparison page with the current left page"/>
+                    <CheckBox x:Name="LinkViews" Content="Link zoom / scroll" IsChecked="True"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ComboBox x:Name="ComparisonModeBox" Width="134" SelectedIndex="0" AutomationProperties.Name="Comparison view">
+                        <ComboBoxItem Content="Side by side"/><ComboBoxItem Content="Overlay"/><ComboBoxItem Content="Wipe"/><ComboBoxItem Content="Difference"/>
+                    </ComboBox>
+                    <Slider x:Name="OverlayOpacity" Width="100" Visibility="Collapsed" Minimum="0" Maximum="1" Value="0.5" StepFrequency="0.01" AutomationProperties.Name="Comparison overlay opacity"/>
+                    <Slider x:Name="WipePosition" Width="100" Visibility="Collapsed" Minimum="0" Maximum="100" Value="50" StepFrequency="1"
+                        AutomationProperties.Name="Before page revealed (percent)" ToolTipService.ToolTip="Percentage of the before page revealed"/>
+                    <Button x:Name="CompareZoomOut" Content="-" AutomationProperties.Name="Comparison zoom out"/>
+                    <Button x:Name="CompareZoomIn" Content="+" AutomationProperties.Name="Comparison zoom in"/>
+                    <Button x:Name="CompareClose" Content="Close comparison"/>
+                </StackPanel>
+            </StackPanel>
+            </ScrollViewer>
+        </StackPanel>
+        <InfoBar x:Name="ErrorBar" Grid.Row="3" IsOpen="False" Severity="Warning" Title="Document status" IsClosable="True" Margin="12,4,12,4">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="RetryButton" Content="Retry / reload"/>
+                <Button x:Name="CancelWorkButton" Content="Cancel document work"/>
+            </StackPanel>
+        </InfoBar>
+        <SplitView x:Name="BrowserSplit" Grid.Row="4" DisplayMode="Inline" IsPaneOpen="True" OpenPaneLength="272" CompactPaneLength="0"
+            PaneBackground="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+            <SplitView.Pane>
+                <Grid x:Name="FilePane" Padding="10,8,8,0" RowSpacing="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border CornerRadius="8" Padding="3" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                        <Grid ColumnSpacing="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <RadioButton x:Name="NavFilesTab" GroupName="SidebarMode" IsChecked="True" Style="{StaticResource SidebarTabButton}"
+                                AutomationProperties.AutomationId="NavFilesTab" AutomationProperties.Name="Files tab" ToolTipService.ToolTip="Files browser">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="14"/>
+                            </RadioButton>
+                            <RadioButton x:Name="NavOutlineTab" Grid.Column="1" GroupName="SidebarMode" Style="{StaticResource SidebarTabButton}"
+                                AutomationProperties.AutomationId="NavOutlineTab" AutomationProperties.Name="Outline tab" ToolTipService.ToolTip="Document outline">
+                                <FontIcon Glyph="&#xE8FD;" FontSize="14"/>
+                            </RadioButton>
+                            <RadioButton x:Name="NavPagesTab" Grid.Column="2" GroupName="SidebarMode" Style="{StaticResource SidebarTabButton}"
+                                AutomationProperties.AutomationId="NavPagesTab" AutomationProperties.Name="Pages tab" ToolTipService.ToolTip="Page thumbnails">
+                                <FontIcon Glyph="&#xF0E2;" FontSize="14"/>
+                            </RadioButton>
+                            <RadioButton x:Name="NavSearchTab" Grid.Column="3" GroupName="SidebarMode" Style="{StaticResource SidebarTabButton}"
+                                AutomationProperties.AutomationId="NavSearchTab" AutomationProperties.Name="Search results tab" ToolTipService.ToolTip="Search results">
+                                <FontIcon Glyph="&#xE721;" FontSize="14"/>
+                            </RadioButton>
+                        </Grid>
+                    </Border>
+                    <Grid x:Name="FilesView" Grid.Row="1" RowSpacing="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+                            <RowDefinition Height="0.35*"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid ColumnSpacing="2">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <BreadcrumbBar x:Name="FolderBreadcrumb" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                            <Button x:Name="SortFilesButton" Grid.Column="1" Style="{StaticResource IconButton}" Width="34" Height="34" Padding="6"
+                                AutomationProperties.Name="Sort PDFs" ToolTipService.ToolTip="Sort PDFs">
+                                <FontIcon Glyph="&#xE8CB;" FontSize="14"/>
+                                <Button.Flyout>
+                                    <MenuFlyout>
+                                        <RadioMenuFlyoutItem x:Name="SortByNameItem" Text="Name (A-Z)" GroupName="FileSort" IsChecked="True"/>
+                                        <RadioMenuFlyoutItem x:Name="SortByDateItem" Text="Date modified (newest)" GroupName="FileSort"/>
+                                        <RadioMenuFlyoutItem x:Name="SortBySizeItem" Text="File size (largest)" GroupName="FileSort"/>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                            <Button x:Name="FolderButton" Grid.Column="2" Style="{StaticResource IconButton}" Width="34" Height="34" Padding="6" AutomationProperties.Name="Choose folder" ToolTipService.ToolTip="Choose folder (Ctrl+Shift+O)"><FontIcon Glyph="&#xE8B7;" FontSize="15"/></Button>
+                            <Button x:Name="RefreshButton" Grid.Column="3" Style="{StaticResource IconButton}" Width="34" Height="34" Padding="6" AutomationProperties.Name="Refresh folder" ToolTipService.ToolTip="Refresh (F5)"><FontIcon Glyph="&#xE72C;" FontSize="14"/></Button>
+                        </Grid>
+                        <Grid Grid.Row="1" ColumnSpacing="4">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Button x:Name="UpButton" Style="{StaticResource IconButton}" Width="34" Height="34" Padding="6" AutomationProperties.Name="Parent folder" ToolTipService.ToolTip="Parent folder"><FontIcon Glyph="&#xE74A;" FontSize="12"/></Button>
+                            <TextBox x:Name="FolderPath" Grid.Column="1" PlaceholderText="Folder path (Ctrl+L)" Height="34" Padding="8,6" AutomationProperties.AutomationId="FolderPath" AutomationProperties.Name="Folder path"/>
+                        </Grid>
+                        <TextBox x:Name="FileFilterBox" Grid.Row="2" PlaceholderText="Filter PDFs in folder..." Height="32" Padding="8,5" FontSize="12"
+                            AutomationProperties.AutomationId="FileFilter" AutomationProperties.Name="Filter PDFs"/>
+                        <TreeView x:Name="FolderTree" Grid.Row="3" SelectionMode="Single" AutomationProperties.AutomationId="FolderTree"/>
+                        <Grid Grid.Row="4" Margin="4,0,4,0">
+                            <TextBlock Text="PDF ONLY (.pdf)" FontSize="10" FontWeight="SemiBold" CharacterSpacing="70" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock x:Name="FileCount" Text="0" FontSize="11" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+                        </Grid>
+                        <ListView x:Name="FileList" Grid.Row="5" SelectionMode="Single" IsItemClickEnabled="True" AutomationProperties.AutomationId="FileList">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnSpacing="8" Padding="0,4">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <FontIcon Glyph="&#xE8A5;" FontSize="15" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding}" TextTrimming="CharacterEllipsis" FontSize="13" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="FileSizeLabel" Grid.Column="2" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <GridView x:Name="ContactSheet" Grid.Row="5" Visibility="Collapsed" IsItemClickEnabled="True" SelectionMode="Single" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.AutomationId="ContactSheet">
+                            <GridView.ItemsPanel><ItemsPanelTemplate><ItemsWrapGrid Orientation="Horizontal" ItemWidth="110" ItemHeight="158"/></ItemsPanelTemplate></GridView.ItemsPanel>
+                            <GridView.ItemTemplate><DataTemplate>
+                                <StackPanel Width="96" Spacing="4">
+                                    <Grid Height="120" CornerRadius="4" Background="{ThemeResource LayerFillColorAltBrush}">
+                                        <FontIcon Glyph="&#xE8A5;" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                        <Image x:Name="FileThumbnail" Stretch="Uniform"/>
+                                    </Grid>
+                                    <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" FontSize="11"/>
+                                </StackPanel>
+                            </DataTemplate></GridView.ItemTemplate>
+                        </GridView>
+                    </Grid>
+                    <Grid x:Name="OutlineView" Grid.Row="1" Visibility="Collapsed" RowSpacing="6">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBlock Text="DOCUMENT OUTLINE" FontSize="10" FontWeight="SemiBold" CharacterSpacing="70" Margin="4,2,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="OutlineEmptyText" Grid.Row="1" Text="This PDF has no outline." FontSize="12" Margin="6,8,6,0"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" Visibility="Collapsed"/>
+                        <TreeView x:Name="OutlineTree" Grid.Row="1" SelectionMode="Single" AutomationProperties.AutomationId="OutlineTree" AutomationProperties.Name="PDF outline"/>
+                    </Grid>
+                    <Grid x:Name="PagesView" Grid.Row="1" Visibility="Collapsed" RowSpacing="6">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBlock x:Name="PagesHeader" Text="PAGES" FontSize="10" FontWeight="SemiBold" CharacterSpacing="70" Margin="4,2,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <StackPanel x:Name="PageThumbRecovery" Grid.Row="1" Visibility="Collapsed" Spacing="4">
+                            <TextBlock x:Name="PageThumbNotice" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                            <Button x:Name="RetryPageThumbs" Content="Retry thumbnails" AutomationProperties.AutomationId="RetryPageThumbs"/>
+                        </StackPanel>
+                        <ListView x:Name="PageThumbsList" Grid.Row="2" SelectionMode="Single" IsItemClickEnabled="True" AutomationProperties.AutomationId="PageThumbnails" AutomationProperties.Name="Page thumbnails">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Spacing="4" Padding="4,6" HorizontalAlignment="Center">
+                                        <Border CornerRadius="4" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+                                            Background="{ThemeResource LayerFillColorAltBrush}" Width="148" Height="186">
+                                            <Image x:Name="PageThumbImage" Stretch="Uniform"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding}" FontSize="11" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </Grid>
+                    <Grid x:Name="SearchView" Grid.Row="1" Visibility="Collapsed" RowSpacing="6">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBlock x:Name="DockedSearchSummary" Text="SEARCH RESULTS" FontSize="10" FontWeight="SemiBold" CharacterSpacing="70" Margin="4,2,0,0" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TreeView x:Name="DockedSearchTree" Grid.Row="1" SelectionMode="None" AutomationProperties.AutomationId="DockedSearchResults" AutomationProperties.Name="Docked search results"/>
+                    </Grid>
+                </Grid>
+            </SplitView.Pane>
+            <Grid x:Name="DocumentArea" Margin="8,8,10,0" Background="Transparent" AllowDrop="True">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition x:Name="SecondaryColumn" Width="0"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Grid x:Name="CompareLabels" Grid.ColumnSpan="4" Visibility="Collapsed" Padding="4,0,4,4">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="BeforeTitle" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="CompareTitle" Grid.Column="1" TextAlignment="Right" TextTrimming="CharacterEllipsis"/>
+                </Grid>
+                <Border Grid.Row="1" CornerRadius="8" Background="{ThemeResource LayerFillColorAltBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <ContentControl x:Name="CanvasFocus" IsTabStop="True" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" UseSystemFocusVisuals="True" AutomationProperties.Name="PDF reading area"
+                        AutomationProperties.HelpText="Press F7 for the current page text and internal links.">
+                    <local:CursorGrid x:Name="CanvasCursorHost" Background="Transparent">
+                        <local:CursorGrid.ContextFlyout>
+                            <MenuFlyout x:Name="CanvasContextMenu">
+                                <MenuFlyoutItem x:Name="CtxCopyItem" Text="Copy" KeyboardAcceleratorTextOverride="Ctrl+C"/>
+                                <MenuFlyoutItem x:Name="CtxSelectAllItem" Text="Select all" KeyboardAcceleratorTextOverride="Ctrl+A"/>
+                                <MenuFlyoutItem x:Name="CtxSnapshotItem" Text="Copy region image..."/>
+                                <MenuFlyoutSeparator x:Name="CtxLinkSep" Visibility="Collapsed"/>
+                                <MenuFlyoutItem x:Name="CtxOpenLinkItem" Text="Open link in browser..." Visibility="Collapsed"/>
+                                <MenuFlyoutItem x:Name="CtxCopyLinkItem" Text="Copy link address" Visibility="Collapsed"/>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="CtxRotateCwItem" Text="Rotate clockwise" KeyboardAcceleratorTextOverride="Ctrl+R"/>
+                                <MenuFlyoutItem x:Name="CtxRotateCcwItem" Text="Rotate counterclockwise" KeyboardAcceleratorTextOverride="Ctrl+Shift+R"/>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="CtxFitPageItem" Text="Fit page" KeyboardAcceleratorTextOverride="F"/>
+                                <MenuFlyoutItem x:Name="CtxFitWidthItem" Text="Fit width" KeyboardAcceleratorTextOverride="W"/>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="CtxPrintItem" Text="Print..." KeyboardAcceleratorTextOverride="Ctrl+P"/>
+                                <MenuFlyoutItem x:Name="CtxPropertiesItem" Text="Document properties..." KeyboardAcceleratorTextOverride="Ctrl+D"/>
+                            </MenuFlyout>
+                        </local:CursorGrid.ContextFlyout>
+                        <Grid x:Name="CanvasHost">
+                            <SwapChainPanel x:Name="PdfPanel" ManipulationMode="TranslateX,TranslateY,Scale,TranslateInertia"
+                                AutomationProperties.AutomationId="PdfCanvas" AutomationProperties.Name="PDF document"/>
+                        </Grid>
+                        <ScrollViewer x:Name="EmptyState" Background="{ThemeResource LayerFillColorAltBrush}"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
+                            HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <StackPanel HorizontalAlignment="Center" Spacing="10" MaxWidth="430" Padding="16">
+                            <Grid Width="56" Height="56" HorizontalAlignment="Center">
+                                <Border CornerRadius="14">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#2563EB" Offset="0"/>
+                                            <GradientStop Color="#1D358C" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <FontIcon Glyph="&#xE8A5;" FontSize="28" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <TextBlock x:Name="EmptyTitle" Text="Just you and your document." FontSize="24" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="EmptyDetail" Text="Open a PDF or browse a folder.&#xA;No imports. No library to manage." FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextAlignment="Center" TextWrapping="Wrap"/>
+                            <Button x:Name="EmptyOpenButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center"
+                                Width="44" Height="44" Padding="10" AutomationProperties.Name="Open PDF" ToolTipService.ToolTip="Open PDF (Ctrl+O)">
+                                <SymbolIcon Symbol="OpenFile" Width="20" Height="20"/>
+                            </Button>
+                            <StackPanel x:Name="ContinueSection" Spacing="6" Visibility="Collapsed" Margin="0,6,0,0">
+                                <Grid ColumnSpacing="4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Continue Reading" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                    <Button x:Name="HideRecentButton" Grid.Column="1" Content="Hide" AutomationProperties.Name="Hide Continue Reading"/>
+                                    <Button x:Name="ClearRecentButton" Grid.Column="2" Content="Clear" AutomationProperties.Name="Clear reading history"/>
+                                </Grid>
+                                <StackPanel x:Name="RecentEntries" Spacing="4"/>
+                            </StackPanel>
+                            <TextBlock x:Name="RecentNotice" TextWrapping="Wrap" Visibility="Collapsed" TextAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock Text="Ctrl+O open  &#xB7;  Ctrl+T new tab  &#xB7;  F9 sidebar  &#xB7;  F11 fullscreen" FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" TextAlignment="Center" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        </ScrollViewer>
+                    </local:CursorGrid>
+                    </ContentControl>
+                </Border>
+                <!-- Floating Find overlay (zero viewport reflow / swapchain resize) -->
+                <Border x:Name="FindBar" Grid.Row="1" Grid.ColumnSpan="3" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10"
+                    CornerRadius="10" Padding="8,6" Visibility="Collapsed"
+                    Background="{ThemeResource SolidBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                    <Grid ColumnSpacing="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MinWidth="130" MaxWidth="200"/>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto" MaxWidth="110"/>
+                            <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="FindBox" MaxLength="256" Height="32" PlaceholderText="Find in PDF..."
+                            AutomationProperties.AutomationId="FindText" AutomationProperties.Name="Find text in this PDF"/>
+                        <ToggleButton x:Name="FindMatchCase" Grid.Column="1" Content="Aa" MinWidth="32" Height="32" Padding="4,0" FontSize="12" FontWeight="SemiBold"
+                            AutomationProperties.AutomationId="FindMatchCase" AutomationProperties.Name="Match case" ToolTipService.ToolTip="Match case"/>
+                        <ToggleButton x:Name="FindWholeWord" Grid.Column="2" Content="ab" MinWidth="32" Height="32" Padding="4,0" FontSize="12"
+                            AutomationProperties.AutomationId="FindWholeWord" AutomationProperties.Name="Match whole word" ToolTipService.ToolTip="Match whole word"/>
+                        <Button x:Name="FindPrevious" Grid.Column="3" MinWidth="32" Height="32" Padding="6,0" AutomationProperties.Name="Previous match" ToolTipService.ToolTip="Previous match (Shift+F3)">
+                            <FontIcon Glyph="&#xE70E;" FontSize="11"/>
+                        </Button>
+                        <Button x:Name="FindNext" Grid.Column="4" MinWidth="32" Height="32" Padding="6,0" AutomationProperties.Name="Next match" ToolTipService.ToolTip="Next match (F3)">
+                            <FontIcon Glyph="&#xE70D;" FontSize="11"/>
+                        </Button>
+                        <TextBlock x:Name="FindStatus" Grid.Column="5" Margin="4,0" FontSize="12" AutomationProperties.AutomationId="FindStatus" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        <Button x:Name="FindJump" Grid.Column="6" Content="Results" MinWidth="32" Height="32" Padding="8,0" AutomationProperties.Name="Jump to search result">
+                            <Button.Flyout><Flyout x:Name="FindResultsFlyout">
+                                <TreeView x:Name="FindResults" Width="290" MaxHeight="320" SelectionMode="None"
+                                    AutomationProperties.Name="Search results by page" AutomationProperties.AutomationId="FindResults"/>
+                            </Flyout></Button.Flyout>
+                        </Button>
+                        <Button x:Name="FindCancel" Grid.Column="7" MinWidth="32" Height="32" Padding="6,0" AutomationProperties.Name="Cancel search" ToolTipService.ToolTip="Close find (Esc)">
+                            <FontIcon Glyph="&#xE8BB;" FontSize="11"/>
+                        </Button>
+                    </Grid>
+                </Border>
+                <!-- Floating exit-fullscreen pill (visible only in F11 Zen mode) -->
+                <Button x:Name="ExitFullscreenButton" Grid.Row="1" Grid.ColumnSpan="3" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12"
+                    Visibility="Collapsed" Content="Exit fullscreen (F11)" Opacity="0.85"
+                    AutomationProperties.AutomationId="ExitFullscreen" AutomationProperties.Name="Exit fullscreen"/>
+                <Grid Grid.Row="1" Grid.Column="1" Width="16" Margin="2,0,0,0">
+                    <ScrollBar x:Name="VerticalBar" Orientation="Vertical" Width="14" HorizontalAlignment="Right" Minimum="0" AutomationProperties.Name="PDF vertical scroll"/>
+                    <Canvas x:Name="SearchMarkers" Width="4" HorizontalAlignment="Left" IsHitTestVisible="False"/>
+                </Grid>
+                <ScrollBar x:Name="HorizontalBar" Grid.Row="2" Orientation="Horizontal" Height="14" Margin="0,2,0,0" Minimum="0" AutomationProperties.Name="PDF horizontal scroll"/>
+                <Border x:Name="CompareArea" Grid.Row="1" Grid.Column="2" Visibility="Collapsed" BorderThickness="1" CornerRadius="8">
+                    <Grid x:Name="CompareViewport">
+                        <Grid x:Name="AfterLayer">
+                            <SwapChainPanel x:Name="ComparePanel" ManipulationMode="TranslateX,TranslateY,Scale,TranslateInertia" AutomationProperties.Name="Comparison PDF"/>
+                        </Grid>
+                        <Grid x:Name="WipeChrome" Visibility="Collapsed">
+                            <Border Width="3" HorizontalAlignment="Left" BorderThickness="1,0" BorderBrush="{ThemeResource TextFillColorPrimaryBrush}"
+                                Background="{ThemeResource AccentFillColorDefaultBrush}" IsHitTestVisible="False">
+                                <Border.RenderTransform><TranslateTransform x:Name="WipeLineTransform"/></Border.RenderTransform>
+                            </Border>
+                            <local:ResizeGrip x:Name="WipeGrip" HorizontalAlignment="Left" Width="44">
+                                <Grid.RenderTransform><TranslateTransform x:Name="WipeGripTransform"/></Grid.RenderTransform>
+                                <ContentControl x:Name="WipeDivider" Background="Transparent" IsTabStop="True" UseSystemFocusVisuals="True" ManipulationMode="None"
+                                    AutomationProperties.AutomationId="WipeDivider" AutomationProperties.Name="Before and after wipe divider"
+                                    AutomationProperties.HelpText="Drag or use Left and Right. Hold Shift for finer steps. Home shows After; End shows Before."
+                                    ToolTipService.ToolTip="Drag to compare. Left/Right moves the divider; Home/End reveals one page."
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                                    <Grid Background="Transparent">
+                                        <Border Width="34" Height="32" CornerRadius="8" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                            Background="{ThemeResource AccentFillColorDefaultBrush}" BorderBrush="{ThemeResource TextOnAccentFillColorPrimaryBrush}" BorderThickness="1">
+                                            <TextBlock Text="&#x2194;" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                                        </Border>
+                                    </Grid>
+                                </ContentControl>
+                            </local:ResizeGrip>
+                        </Grid>
+                    </Grid>
+                </Border>
+                <ScrollBar x:Name="CompareScroll" Grid.Row="1" Grid.Column="3" Visibility="Collapsed" Orientation="Vertical" Width="14" Margin="2,0,0,0" AutomationProperties.Name="Comparison page scroll"/>
+                <ScrollBar x:Name="CompareHorizontal" Grid.Row="2" Grid.Column="2" Visibility="Collapsed" Orientation="Horizontal" Height="14" Margin="0,2,0,0" AutomationProperties.Name="Comparison horizontal scroll"/>
+                <Grid x:Name="PageReader" Grid.Row="3" Grid.ColumnSpan="4" Height="170" Padding="4" RowSpacing="4" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="PageReaderTitle" FontWeight="SemiBold" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+                    <Button x:Name="ClosePageReader" Grid.Column="1" Content="Close page text" ToolTipService.ToolTip="Return to the PDF (F7)"/>
+                    <TextBox x:Name="AccessiblePageText" Grid.Row="1" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                        ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.AutomationId="PageText"
+                        AutomationProperties.HelpText="Read with the text cursor. Control Page Up and Control Page Down change pages. Tab to internal links."/>
+                    <ListView x:Name="PageLinks" Grid.Row="1" Grid.Column="1" MaxWidth="180" SelectionMode="None"
+                        AutomationProperties.Name="Internal page links" Visibility="Collapsed">
+                        <ListView.ItemTemplate><DataTemplate>
+                            <HyperlinkButton Content="{Binding}" Click="PageLinkClicked" AutomationProperties.AutomationId="InternalPageLink"/>
+                        </DataTemplate></ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Grid>
+        </SplitView>
+            <local:ResizeGrip x:Name="SidebarResizeHost" Grid.Row="4" Width="12" Margin="266,0,0,0"
+                HorizontalAlignment="Left" Background="Transparent">
+                <Thumb x:Name="SidebarDivider" Background="Transparent" IsTabStop="True" AutomationProperties.AutomationId="SidebarDivider"
+                    AutomationProperties.Name="Resize file browser" ToolTipService.ToolTip="Drag to resize the file browser. Left/Right arrows also adjust width.">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Grid Background="Transparent">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal"/>
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="GripLine.Width" Value="3"/>
+                                                <Setter Target="GripLine.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="GripLine.Width" Value="3"/>
+                                                <Setter Target="GripLine.Background" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="GripLine" Width="1" Margin="0,10,0,4" HorizontalAlignment="Center"
+                                    Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                            </Grid>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+            </local:ResizeGrip>
+        <Grid x:Name="StatusBar" Grid.Row="5" Margin="18,0,18,0" ColumnSpacing="8">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="StatusText" Text="Ready" FontSize="11" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <HyperlinkButton x:Name="ReadPageButton" Content="Page text (F7)" Padding="4,0" MinHeight="0" FontSize="11"
+                    AutomationProperties.Name="Read page text and links" AutomationProperties.AutomationId="ReadPage"/>
+                <TextBlock Text="LOCAL  /  READ ONLY" FontSize="9" CharacterSpacing="80" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
